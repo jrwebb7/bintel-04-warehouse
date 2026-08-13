@@ -1,235 +1,221 @@
 # bintel-04-warehouse
 
 [![Workflow Guide](https://img.shields.io/badge/Pro--Guide-pro--analytics--02-green)](https://denisecase.github.io/pro-analytics-02/workflow-b-apply-example-project/)
+
 [![Python 3.14](https://img.shields.io/badge/python-3.14%2B-blue?logo=python)](./pyproject.toml)
+
 [![MIT](https://img.shields.io/badge/license-see%20LICENSE-yellow.svg)](./LICENSE)
 
-> Professional Python project: building and populating a smart sales data warehouse using ETVL.
+> Professional Python project by James Webb: building and populating a smart sales data warehouse using ETVL.
 
 ## Project Description
 
-This project focuses on designing a star schema data warehouse
-and loading prepared data into it using the ETVL process:
-Extract from prepared CSV files, Transform for the warehouse schema,
-Verify row counts and integrity, then Load into SQLite.
+This project focuses on designing a star schema data warehouse and loading prepared data into it using the ETVL process:
 
-We work with cleaned smart sales data containing
-customers, products, and sales records.
+* Extract data from prepared CSV files
+* Transform the data for the warehouse schema
+* Verify row counts and data integrity
+* Load the data into DuckDB
 
-We learn to:
+The project uses cleaned smart sales data containing customers, products, and sales records.
 
-- create a DuckDB data warehouse programmatically
-- extract and transform prepared CSV data for the warehouse schema
-- verify tables are populated correctly before and after loading
-- query the warehouse to confirm data integrity
+The project demonstrates how to:
 
-## Use Your Prepared Data
+* Create a DuckDB data warehouse programmatically
+* Extract and transform prepared CSV data
+* Organize business data using a star schema
+* Verify warehouse tables and row counts
+* Query the warehouse to confirm data integrity
+* Analyze sales results by region and product category
 
-After running the example,
-copy over your data/prepared/ files to use in this project.
+## Project Data
 
-## VS Code and DuckDB Files
+The project uses prepared CSV files located in:
 
-We've added a new extension to
-[**.vscode/extensions.json**](.vscode/extensions.json) to interact with DuckDB.
-Accept the recommended extensions and you should get it. If not:
+`data/prepared/`
 
-- Open the **Extensions left-side tab** in VS Code.
-- Search for: DuckDB
-- Install the extension published by **chuckjonas**.
+The datasets contain customer, product, and sales information used to populate the warehouse.
 
-In this project, we create and populate a dw file in the new **artifacts/** folder.
-To explore the new DuckDB, open the new **DuckDB left-side tab** in VS Code
-and select **smart_sales**.
+## Data Warehouse
+
+The completed DuckDB data warehouse is generated in the:
+
+`artifacts/`
+
+folder.
+
+The warehouse uses a star schema containing:
+
+* `dim_customers`
+* `dim_products`
+* `fact_sales`
+
+The dimension tables contain descriptive customer and product information, while the fact table contains sales transaction information.
+
+## VS Code and DuckDB
+
+The project includes configuration for the DuckDB VS Code extension.
+
+Relevant files include:
+
+* `.vscode/extensions.json`
+* `.vscode/settings.json`
+
+The recommended DuckDB extension is published by `chuckjonas`.
+
+After the warehouse is created, it can be explored through the DuckDB tab in VS Code.
 
 ![Explore DuckDB](docs/images/fig_duckdb_tab.png)
 
-The extension is configured in [**.vscode/settings.json**](.vscode/settings.json).
-Change this `settings.json` file to reflect any changes you make, e.g. a new database name.
+## Project Structure
 
-## Working Files
+Important project folders and files include:
 
-You'll work with these areas:
+* `.vscode/` - VS Code configuration
+* `artifacts/` - generated DuckDB warehouse
+* `data/prepared/` - prepared customer, product, and sales CSV files
+* `docs/` - project documentation and images
+* `src/bizintel/` - Python source code
+* `tests/` - provided project tests
+* `pyproject.toml` - Python project configuration
+* `zensical.toml` - documentation site configuration
+* `project.log` - generated application log
 
-- **.vscode/extensions.json** - see the additional "chuckjonas.duckdb" extension
-- **.vscode/settings.json** - configure the project DuckDB file (if changes needed)
-- **artifacts/** - generated data warehouse file
-- **data/prepared** - paste your prepared CSV files (e.g., customers, products, sales)
-- **docs/** - provides project narrative and documentation
-- **src/bizintel/** - run the examples; copy and paste to your own versions to modify
-- **pyproject.toml** - update authorship & links
-- **zensical.toml** - update authorship & links
+## Workflow
 
-## Instructions (pro-analytics-02)
+The project follows the professional analytics workflow provided for the course.
 
-Follow the
-[step-by-step workflow guide](https://denisecase.github.io/pro-analytics-02/workflow-b-apply-example-project/)
-to complete:
+[Workflow: Apply Example](https://denisecase.github.io/pro-analytics-02/workflow-b-apply-example-project/)
 
-1. Phase 1. **Start & Run**
-2. Phase 2. **Change Authorship**
-3. Phase 3. **Read & Understand**
-4. Phase 4. **Modify**
-5. Phase 5. **Apply**
+The workflow includes:
 
-## Challenges
+1. Phase 1 - Start & Run
+2. Phase 2 - Change Authorship
+3. Phase 3 - Read & Understand
+4. Phase 4 - Modify
+5. Phase 5 - Apply
 
-Challenges are expected.
-Sometimes instructions may not quite match your operating system.
-When issues occur, share screenshots, error messages, and details about what you tried.
-Working through issues is part of implementing professional projects.
+## Environment Setup
 
-## Success
-
-After completing Phase 1. **Start & Run**,
-you'll have your own GitHub project,
-and running the example module will print out:
+From a terminal, clone and open the project:
 
 ```shell
-========================
-Executed successfully!
-========================
-```
-
-A new file `project.log` will appear in the root project folder.
-
-## Command Reference
-
-<details>
-<summary>Show command reference</summary>
-
-### In a machine terminal (open in your `Repos` folder)
-
-After you get a copy of this repo in your own GitHub account,
-open a machine terminal in your `Repos` folder:
-
-```shell
-# Replace username with YOUR GitHub username.
-git clone https://github.com/username/bintel-04-warehouse
-
+git clone https://github.com/jrwebb7/bintel-04-warehouse.git
 cd bintel-04-warehouse
 code .
 ```
 
-### In a VS Code terminal
-
-These are listed for convenience.
-For best results, follow the detailed instructions in
-[pro-analytics-02 guide](https://denisecase.github.io/pro-analytics-02/).
+Set up the local Python environment:
 
 ```shell
 uv self update
 uv python pin 3.14
 uv lock --upgrade
 uv sync --extra dev --extra docs --upgrade
+```
 
+Install and run the pre-commit hooks:
+
+```shell
 uvx pre-commit install
 uvx pre-commit autoupdate
-
-git add -A
 uvx pre-commit run --all-files
-# repeat if changes were made
-uvx pre-commit run --all-files
+```
 
-# verify the environment (.venv/)
+## Run the Project
+
+Verify the environment:
+
+```shell
 uv run python -m bizintel.app_case
+```
 
-# Workflow 1: build an empty data warehouse in artifacts/
+Create the data warehouse:
+
+```shell
 uv run python -m bizintel.dw_create_case
+```
 
-# Workflow 3: etl (extract-transform-load) prepared data into dw
+Run the ETVL process:
+
+```shell
 uv run python -m bizintel.etl_case
+```
 
-# run common chores
+Run the standard project checks:
+
+```shell
 uv run ruff format .
 uv run ruff check . --fix
 uv run python -m pyright
 uv run python -m pytest
 uv run python -m zensical build
-
-# save progress
-git add -A
-git commit -m "update"
-git push -u origin main
 ```
 
-</details>
+## Data Warehouse Results
 
-## Notes
+The project successfully created and populated a DuckDB data warehouse using prepared customer, product, and sales data.
 
-- Use the **UP ARROW** and **DOWN ARROW** in the terminal to scroll through past commands.
-- Use `CTRL+f` to find (and replace) text within a file.
-- You do not need to add to or modify `tests/`. They are provided for example only.
-- Many files are silent helpers. Explore as you like, but nothing is required.
-- You do NOT need to understand everything; understanding builds naturally over time.
+After the ETVL process completed, the warehouse contained:
 
-## Troubleshooting >>>
+* `dim_customers`: 200 rows
+* `dim_products`: 100 rows
+* `fact_sales`: 2,392 rows
 
-If you see something like this in your terminal: `>>>` or `...`
-You accidentally started Python interactive mode.
-It happens.
-Press `Ctrl+c` (both keys together) or `Ctrl+Z` then `Enter` on Windows.
+The verification process confirmed that the dimension and fact tables were created successfully and populated with the expected records.
 
-## Troubleshooting "File Used By Another Process"
+Example successful output:
 
-If you try to run Python that interacts with the DuckDB file and get an error that a
-file is being used by another process, just
-click the **DuckDB left-side tab**, right-click your database and select **Detach Database**.
-
-## Workflow 1. Example Output (Remove or Replace this Section after You Verify)
-
-```shell
-| INFO | BI | START verify warehouse schema....
-| INFO | BI | SHOW TABLES returns a list of all tables in the database
-| INFO | BI | - Calling .fetchall() on the result of SHOW TABLES
-| INFO | BI | - Gets the result - we can store it in a variable named 'tables'
-| INFO | BI |   - Retrieved tables from the warehouse.
-| INFO | BI |  - tables has a tuple for each table in the warehouse
-| INFO | BI |  - the first tuple element (at the 0 index) is the table name
-| INFO | BI |   Tables in warehouse: ['dim_customers', 'dim_products', 'fact_sales']
-| INFO | BI | Workflow 1-CREATE DW complete
-| INFO | BI | ========================
-| INFO | BI | Executed successfully!
-| INFO | BI | ========================
-```
-
-## Workflow 2. Example Output (Remove or Replace this Section after You Verify)
-
-```shell
+```text
 | INFO | BI | ========================
 | INFO | BI | ROW COUNTS AFTER LOAD
 | INFO | BI | ========================
-| INFO | BI | CALL a function to verify row counts........
-| INFO | BI |   PASS: dim_customers has 200 rows
-| INFO | BI |   PASS: dim_products has 100 rows
-| INFO | BI |   PASS: fact_sales has 2392 rows
+| INFO | BI | PASS: dim_customers has 200 rows
+| INFO | BI | PASS: dim_products has 100 rows
+| INFO | BI | PASS: fact_sales has 2392 rows
 | INFO | BI | Workflow 2-ETL complete
 | INFO | BI | ========================
 | INFO | BI | Executed successfully!
+| INFO | BI | ========================
 ```
 
 ## Findings and Visuals
 
-Take screenshots of your charts and provide them here with a discussion.
-In Markdown, display a figure using:
-an exclamation mark immediately followed by square brackets containing a useful caption
-immediately followed by parentheses containing the relative path to your figure.
+The completed project demonstrates how prepared sales data can be organized in a data warehouse and analyzed to identify useful business patterns.
 
-In your custom project:
-
-- your figures and narrative should reflect your work
-- this `README.md` should include your commands, process, and visuals
-- `docs/index.md` should include your narrative
-
-Replace these placeholders with screenshots from your own project run:
+The sales analysis showed that the **East region** had the highest total sales at approximately **$1,234,686.51**.
 
 ![Total Sales by Region](./docs/images/Figure_1.png)
 
+The analysis also showed that the **Office** product category had the highest total sales by category at approximately **$1,420,376.39**.
+
 ![Total Sales by Product Category](./docs/images/Figure_2.png)
+
+These results demonstrate how a structured data warehouse can support business intelligence by combining customer, product, and sales information into a format that can be queried and summarized efficiently.
+
+## Troubleshooting
+
+If the terminal displays:
+
+```text
+>>>
+```
+
+or:
+
+```text
+...
+```
+
+Python interactive mode may have been started accidentally.
+
+Press `Ctrl+C` to exit.
+
+If DuckDB reports that the database file is being used by another process, open the DuckDB tab in VS Code, right-click the database, and select **Detach Database**.
 
 ## Project Documentation
 
-Additional project instructions, terms, and notes:
+Additional project documentation is available here:
 
 [docs/index.md](docs/index.md)
 
